@@ -1,0 +1,17 @@
+{
+  "layoutMode": "business-first",
+  "slug": "fragile-x-workbench",
+  "packageName": "@xyb-community/fragile-x-workbench",
+  "completion": "复诊时能说清近三个月行为与语言变化、支持策略与家族筛查进度",
+  "title": "脆性 X 综合征患者与照护者工作台",
+  "description": "脆性 X 综合征（FXS）患者与照护者的本机优先工作台：CGG 重复与前突变携带档案、行为与语言发育轨迹、教育与行为支持记录、家族筛查与遗传咨询准备",
+  "businessWidth": 0.65,
+  "scenario": "记录行为事件与语言进展、教育与支持策略、用药调整，复诊前一页整理",
+  "coreFlow": [
+    "看板看今天要记的事",
+    "记录一次行为事件或语言进展",
+    "复诊前生成整理页"
+  ],
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/fragile-x-workbench",
+  "targetUsers": "患儿家长（代记主体）与成年前突变携带者"
+}

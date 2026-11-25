@@ -1,0 +1,3 @@
+- insert:
+    - id: fragile-x-workbench-main
+      name: "@xyb-community/fragile-x-workbench"
