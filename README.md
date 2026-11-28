@@ -1,12 +1,19 @@
-# 脆性 X 综合征患者与照护者工作台（小脆宝 FXPal）
+# 小脆宝 FragxPal · 脆性 X 综合征（FXS）家长代记工作台
 
-脆性 X 综合征（FXS，`FMR1` 相关）患儿家长（代记主体）与成年前突变携带者的本机优先记录台：
-CGG 重复与档位档案、行为事件、语言与沟通、教育与行为支持记录、家族筛查与遗传咨询准备。
+> 罕见病 R3 #29 · Issue #130 续建 ｜ `API_PREFIX = 'fragile-x'` ｜ `PLUGIN_ID = 'fragile-x-main'` ｜ `DB_FILE = 'fragile_x_workbench.sqlite'` ｜ `window.FRAGILE_X_APP`
 
-**当前阶段：M2 · HTML 原型（v0.1）**，业务后端未开始。原型：`prototypes/v0.1/index.html`
-（双击即开，零外链）。需求见 [BRIEF](docs/BRIEF.md)，场景见 [SCENARIOS](docs/SCENARIOS.md)，
-差异见 [DIFF-MATRIX](docs/DIFF-MATRIX.md)，规格见 [SPEC](docs/SPEC.md)（G1 草案，**未签认**），
-调研见 [USER-RESEARCH](docs/USER-RESEARCH.md)，任务见 [TASKS](docs/TASKS.md)；先读 [AGENTS](AGENTS.md)。
+面向脆性 X 综合征（Fragile X Syndrome，FXS；`FMR1` Xq27.3 相关）患儿家长（代记主体）与家系前突变携带者的本机优先个人健康工作台（兼容既有 `prototypes/v0.1` 原型命名 `小脆宝 FXPal`）。坚持**家长代记视角**与**只记录事实、不替代医生判断**的三层信息边界，核心覆盖：
+- **FMR1 基因 CGG 重复数、甲基化与家系携带者独立档案**：原样抄录 CGG 三核苷酸重复数（正常 5–44 · 中间型 45–54 · 前突变 55–200 · 全突变 ≥200/>200 定量与嵌合）、启动子甲基化比例与双 X 失活说明；家系亲属筛查清单及前突变携带者（**FXPOI** 早发性卵巢功能不全 / **FXTAS** 震颤共济失调）年度复查节点与患儿记录分档不混轴，导出前显式提示第三人信息；
+- **FMRP 蛋白表达与 Vineland-3 / 发育评估报告抄录**：客观抄录外周血淋巴细胞 FMRP 蛋白相对表达率及专科出具的 **Vineland-3 适应行为量表**（综合分及沟通、日常生活技能、社会化领域标准分），工作台绝不自造发育商或严重度总分；
+- **ABC-C 异常行为量表（FXS 6 因子）与感统超敏/焦虑爆发诱因日记**：独立追踪 **ABC-C_FX 六因子评分**（易激惹、退缩、刻板动作、多动、不当/重复言语、社交回避），并以「前因—行为—持续时长—支持工具—平复耗时」记录日常感官过载、目光回避沟通与夜间睡眠节律；
+- **多系统共患病独立筛查轨道**：癫痫与睡眠脑电图（V-EEG）、反复分泌性中耳炎与鼓膜置管/声导抗听力监测、心脏超声（二尖瓣脱垂 MVP / 主动脉根部内径 Z-score）与结缔组织/扁平足矫形、眼科斜视与屈光随访四条专科轨道各自独立，不设综合严重度总评；
+- **言语/感统康复课时（ST/OT/ABA）、IEP 个别化教育衔接与用药观察窗口**：追踪每周 ST（含 PECS/AAC 辅助沟通）、OT 感统、ABA/社交 CBT 实上课时及在园/在校 **IEP 支持策略**（视觉日程、转换预告、安静角、任务拆解），并以「处方变更 + 观察窗口」抄录对症用药观察。
+
+## 原型与生产架构
+
+- **HTML 交互原型（M0–M2 遗产完整保留）**：双击 [prototypes/v0.1/index.html](prototypes/v0.1/index.html) 即开（`file://` 零外链），配套 G1 草案见 [BRIEF.md](docs/BRIEF.md)、[SCENARIOS.md](docs/SCENARIOS.md)、[DIFF-MATRIX.md](docs/DIFF-MATRIX.md)、[SPEC.md](docs/SPEC.md)、[USER-RESEARCH.md](docs/USER-RESEARCH.md)。
+- **生产工作台规格（M3–M7 续建）**：详见 [DEV-PLAN.md](docs/DEV-PLAN.md) 与 [SCHEMA.md](docs/SCHEMA.md)；先读 [AGENTS.md](AGENTS.md)。
+- **核心数据规模**：25 张 SQLite 表（0 主观判断列）、9 大指标分组共 31 项指标（含 `SENSORY_ANXIETY_OVERLOAD_GRADE`、`SOCIAL_GAZE_COMMUNICATION_GRADE`、`SLEEP_HYPERACTIVITY_GRADE` 3 项离散散点 `chartMode: 'dots'`），内置双患儿家长代记 Demo 画像：**吴小凡**（男，4 岁 6 个月 · 全突变 CGG >200 完全甲基化 · 密集 ST/OT 与中耳炎置管追赶 · 吴妈妈代记）与 **郑小朵**（女，9 岁 2 个月 · 全突变双 X 部分甲基化代偿 · 社交焦虑/共患局灶性癫痫与小学随班就读 IEP · 郑爸爸代记）。
 
 > **本台不做诊断、不做评分、不做推荐。** 页面里出现的都是「你记录的事实」与「公开信息的整理」。
 
@@ -94,26 +101,17 @@ CGG 重复与档位档案、行为事件、语言与沟通、教育与行为支�
 
 ## 当前能力
 
-**原型（v0.1，可打开、可点击、可翻面）**
+**1. 生产级家长代记工作台（M3–M7 续建规格，详见 [docs/DEV-PLAN.md](docs/DEV-PLAN.md)）**
 
-- 看板：档案状态卡（第 N 天由锚点日派生 · 档位与 CGG 原文同屏）+ 最近 5 条 + 今日待记 + 两个出口；
-- 5 个页签：① 行为事件 · ② 语言与沟通 · ③ 教育/行为支持与用药 · ④ 家族筛查与遗传咨询 · ⑤ 疾病概要；
-- 指标卡：按类别分组、两列、`perspective + preserve-3d` 真 3D 翻面、背面单项迷你趋势、单点不连线、
-  每卡独立状态、隐藏面 `inert`；
-- 一图秀（在「近三个月整理」整页里）：每条线按**自身全期** min/max 归一化 + 可见「不可比」说明、
-  事件/用药独立泳道、只标末点、点选固定详情、时间窗四档；
-- 整页视图：`history` 为唯一导航栈（`file://` 下 Chrome 拒绝 `pushState` 时自动退化为改 `hash`，
-  同样压记录）；返回与关闭两个入口；Esc 一层一退；关闭后焦点回触发元素、主页滚动位置还原；
-- 设置（字号三档 / 减少动效 / 数据说明 / 当前档案）；顶栏版本 chip（与 `VERSION`、`demo-data.js` 同源）；
-- 三套演示档案：A 幼儿刚确诊（记录少）· B 学龄长期随访（记录多）· C 母亲前突变携带者（分档不共表）；
-- 疾病概要：四段 + 逐条来源（原件 / 二次来源 / 官方入口页三种形态）。
+- **宿主与路由契约**：`business-first`（`customFrame: true`, `businessWidth: 0.65`），`API_PREFIX = 'fragile-x'`、`PLUGIN_ID = 'fragile-x-main'`、`DB_FILE = 'fragile_x_workbench.sqlite'`、`window.FRAGILE_X_APP`；
+- **25 张 SQLite 规范化表（0 主观判断列）**：涵盖 `fmr1_genetic_profiles`、`fmr1_family_pedigree`、`vineland_dev_assessments`、`abcc_fxs_assessments`、`sensory_anxiety_logs`、`comorbid_organ_screens`、`rehab_iep_courses` 等专属实体及私密感受三出口隔离（`filterPublicRecords()`）；
+- **9 大指标分组（31 项指标 ≥22 项）与 3 项离散散点（`chartMode: 'dots'`）**：共享 `METRIC_GROUPS` 与 `METRIC_DEFS`，支持 3D 翻面指标卡与一图秀多泳道时间轴（含 `SENSORY_ANXIETY_OVERLOAD_GRADE`、`SOCIAL_GAZE_COMMUNICATION_GRADE`、`SLEEP_HYPERACTIVITY_GRADE` 三项离散点轨）；
+- **双患儿家长代记 Demo 画像**：`profile-a` **吴小凡**（4 岁 6 个月男童 · 全突变 CGG >200 完全甲基化 · 吴妈妈代记）与 `profile-b` **郑小朵**（9 岁 2 个月女童 · 全突变双 X 部分甲基化代偿 · 郑爸爸代记）。
 
-**还没做（明确不算已完成）**
+**2. HTML 交互原型遗产（v0.1，完整保留可独立双击打开）**
 
-- 没有业务数据库、没有服务端接口、没有真实患者数据；原型里的数据全部为**虚构演示**，刷新即还原。
-- 没有导入真实报告（MinerU 解析）、没有本地资料目录、没有导出成品文件之外的持久化。
-- 没有接入 DSH 原生 Agent 面板；没有打包、装机、市场投稿。
-- 没有做过任何真实用户访谈或可用性测试（见下一节）。
+- 路径：`prototypes/v0.1/index.html`（`file://` 零外链，含看板、5 个页签、3D 翻面指标卡、一图秀、整页视图、字号三档与三套演示档案 A/B/C）；
+- 疾病概要：四段固定顺序 + 逐条来源（原件 / 二次来源 / 官方入口页三种形态，与 `prototypes/v0.1/primer-data.js`、`research/PRIMER-DRAFT.md` 同源）。
 
 ## 0 访谈（调研口径）
 

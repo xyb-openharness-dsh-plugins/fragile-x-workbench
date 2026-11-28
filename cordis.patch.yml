@@ -1,3 +1,5 @@
 - insert:
-    - id: fragile-x-workbench-main
+    - id: fragile-x-main
       name: "@xyb-community/fragile-x-workbench"
+      config:
+        root: !!js dshHomePath('fragile-x')
